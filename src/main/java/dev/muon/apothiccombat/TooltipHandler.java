@@ -219,11 +219,14 @@ public class TooltipHandler {
 
     private static Component createModifierComponents(AttributeModifier modifier) {
         boolean isPositive = modifier.amount() > 0;
+        double amount = modifier.operation() == AttributeModifier.Operation.ADD_VALUE
+                ? modifier.amount()
+                : modifier.amount() * 100.0;
         return Component.literal(" \u2507 ")
                 .withStyle(ChatFormatting.GRAY)
                 .append(Component.translatable("attribute.modifier." +
                                 (isPositive ? "plus." : "take.") + modifier.operation().ordinal(),
-                        ItemAttributeModifiers.ATTRIBUTE_MODIFIER_FORMAT.format(Math.abs(modifier.amount())),
+                        ItemAttributeModifiers.ATTRIBUTE_MODIFIER_FORMAT.format(Math.abs(amount)),
                         Component.translatable("attribute.name.player.entity_interaction_range")
                 ).withStyle(isPositive ? ChatFormatting.BLUE : ChatFormatting.RED));
     }
