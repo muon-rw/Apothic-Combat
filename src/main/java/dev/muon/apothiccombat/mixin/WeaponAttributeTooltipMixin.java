@@ -1,15 +1,16 @@
 package dev.muon.apothiccombat.mixin;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.bettercombat.client.WeaponAttributeTooltip;
 import net.bettercombat.config.ClientConfig;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(WeaponAttributeTooltip.class)
 public class WeaponAttributeTooltipMixin {
-    @Redirect(
+    @WrapOperation(
             method = "modifyTooltip",
             at = @At(
                     value = "FIELD",
@@ -17,7 +18,7 @@ public class WeaponAttributeTooltipMixin {
                     opcode = Opcodes.GETFIELD
             )
     )
-    private static boolean disableBetterCombatRangeTooltip(ClientConfig config) {
+    private static boolean disableBetterCombatRangeTooltip(ClientConfig config, Operation<Boolean> original) {
         return false;
     }
 }
